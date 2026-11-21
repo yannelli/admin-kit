@@ -76,7 +76,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Material 3 Expressive spatial spring, and the emphasized curve for exits. */
+  /* A spring with a small overshoot, and the emphasized curve for exits. */
   --ease-spring: linear(0, 0.013 0.6%, 0.05 1.2%, 0.2 2.5%, 0.43 4.2%, 0.69 6.2%, 0.93 8.5%, 1.07 10.6%, 1.13 12.6%, 1.14 14.4%, 1.12 16.7%, 1.06 20.6%, 1.01 24.9%, 0.99 29.6%, 1 40%, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
