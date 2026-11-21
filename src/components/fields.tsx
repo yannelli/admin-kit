@@ -10,7 +10,7 @@ export interface Choice<T extends string> {
   description?: ReactNode
 }
 
-/** A labelled single-choice Select whose trigger always shows the readable label, never the raw value. */
+/** A labeled single-choice Select whose trigger always shows the readable label, never the raw value. */
 export function ChoiceSelect<T extends string>({
   id,
   value,

@@ -30,7 +30,7 @@ export interface MockOptions {
   routes: MockRoutes
   /** Removed from the front of every request path before matching, such as "/api/admin". */
   basePath?: string
-  /** Simulated latency in ms as [min, max]. Reads default to 120–340, writes to 380–780. Pass false for none. */
+  /** Simulated latency in ms as [min, max]. Reads default to 120-340, writes to 380-780. Pass false for none. */
   latency?: { read: [number, number]; write: [number, number] } | false
 }
 

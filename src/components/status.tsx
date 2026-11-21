@@ -35,7 +35,7 @@ export function StatusDot({ tone, pulse, className }: { tone: Tone; pulse?: bool
   )
 }
 
-/** Tonal status chip: colour is never the only signal, the words always say it too. */
+/** Tonal status chip. The label says the status in words, so color is never the only signal. */
 export function StatusPill({
   status,
   size = 'default',
@@ -63,10 +63,10 @@ export function StatusPill({
   )
 }
 
-/** Text colour that reads on the page background for a tone, such as a warning under a field. */
+/** Text color that reads on the page background for a tone, such as a warning under a field. */
 export const toneText = (tone: Tone) => TEXT[tone]
 
-/** Fill and text colours for a tonal surface. */
+/** Fill and text colors for a tonal surface. */
 export const toneContainer = (tone: Tone) => PILL[tone]
 
 /** A short message on a tonal panel: "If you lose it, revoke it and create a new one." */

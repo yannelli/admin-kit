@@ -72,7 +72,7 @@ function MobileBar({ props }: { props: AdminShellProps }) {
 /**
  * The whole frame of an admin app: a sticky sidebar on desktop (brand, search, pill nav, account),
  * a top bar with a slide-out sheet on phones, the ⌘K command menu, and the Customize panel.
- * Pages render as children inside a centred column up to 72rem wide.
+ * Pages render as children inside a centered column up to 72rem wide.
  */
 export function AdminShell(props: AdminShellProps) {
   const [command, setCommand] = useState(false)

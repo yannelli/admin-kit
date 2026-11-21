@@ -17,7 +17,7 @@ export function Loading({ label = 'Loading', className }: { label?: string; clas
   )
 }
 
-/** Grey blocks roughly the size of the rows that are coming. */
+/** Gray blocks roughly the size of the rows that are coming. */
 export function SkeletonRows({ rows = 3, className }: { rows?: number; className?: string }) {
   return (
     <div className={cn('flex flex-col gap-3', className)} aria-hidden>
@@ -47,7 +47,7 @@ export function ErrorState({ error, onRetry, className }: { error: unknown; onRe
   )
 }
 
-/** An empty screen is an invitation to act: say what goes here and offer the next step. */
+/** Says what goes here and offers the next step. */
 export function EmptyState({
   icon: Icon,
   title,

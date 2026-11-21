@@ -6,7 +6,7 @@ import { useIsDark } from '../hooks/prefs'
 export { toast } from 'sonner'
 
 /**
- * Toasts sit at the bottom centre, in tonal colours: success on the ok container, errors on the
+ * Toasts sit at the bottom center, in tonal colors: success on the ok container, errors on the
  * bad container. Write them as short past-tense facts: "Key revoked", "Settings saved".
  */
 export function Toaster() {

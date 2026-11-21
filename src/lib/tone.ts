@@ -1,6 +1,6 @@
 /**
- * Every status in the UI maps to one of five tones. The tone picks the colour; the label always
- * says it in words too, so colour is never the only signal.
+ * Every status in the UI maps to one of 5 tones. The tone picks the color, and the label says it
+ * in words.
  */
 export type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neutral'
 
