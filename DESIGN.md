@@ -2,7 +2,7 @@
 
 The visual system and UX rules behind the kit. Values come from `packages/admin-kit/src/styles/tokens.css`, `styles/admin-kit.css` and the component classes. When this file and the code disagree, the code wins; fix this file.
 
-The look is Vercel's 2026 Geist type style and the behavior is Google's Material 3 Expressive. The owner's first rule overrides both: nothing on the page may look, read or behave as if it were generated. The last section lists what that rules out.
+The owner's first rule: nothing on the page may look, read or behave as if it were generated. The last section lists what that rules out.
 
 ## Type
 
@@ -47,7 +47,7 @@ All colors are oklch. Neutrals have 0 chroma, so they are true grays.
 | `--input` | `oklch(0.79 0 0)` | white at 26% | Field borders, hovered card borders |
 | `--sidebar` | `oklch(0.982 0 0)` | `oklch(0.09 0 0)` | Sidebar |
 
-Status colors come in 3 steps, Material style: the strong color for dots and bars, a pale container for chips and panels, and the text color that reads on that container.
+Status colors come in 3 steps: the strong color for dots and bars, a pale container for chips and panels, and the text color that reads on that container.
 
 | Tone | Strong (light) | Container (light) | On container (light) | Means |
 | --- | --- | --- | --- | --- |
@@ -92,11 +92,11 @@ The default brand accent is **ink**: the brand color is the foreground (black on
 
 Compact spacing (a preference) sets `--spacing` to 0.21rem in place of 0.25rem, which tightens every Tailwind spacing value at once.
 
-Elevation is almost flat: cards are a 1px border on `--card`. Shadows appear only on floating things (menus, popovers, dialogs) and on the save bar while it floats with unsaved changes. Dialog backdrops are black at 45% with a slight blur.
+Cards are flat: a 1px border on `--card`. Shadows appear only on floating things (menus, popovers, dialogs) and on the save bar while it floats with unsaved changes. Dialog backdrops are black at 45% with a slight blur.
 
 ## Motion
 
-- `--ease-spring`: the Material 3 Expressive spatial spring, written as a `linear()` curve with a small overshoot. Used for presses, the nav pill, dialog entrances and the switch thumb.
+- `--ease-spring`: a spring written as a `linear()` curve with a small overshoot. Used for presses, the nav pill, dialog entrances and the switch thumb.
 - `--ease-emphasized`: `cubic-bezier(0.2, 0, 0, 1)`, for sheets and exits.
 - `press`: anything tappable scales to 0.96 on `:active` over 260ms on the spring. Buttons, nav items, cards that link, option cards.
 - The nav pill grows out of the middle on hover (`scale-x` 0.6 to 1, 500ms spring) and stays filled with the brand container when active.
@@ -125,8 +125,6 @@ StickySaveBar     only on settings pages, last thing on the page
 The sidebar has the wordmark, a pill-shaped search box with the ⌘K hint, the nav groups (main pages, then a "Settings" group, then links that leave the app), and the account button at the bottom. On phones the sidebar becomes a sheet behind a menu button, and search is an icon in the top bar.
 
 ## UX Rules
-
-These come from Material 3 Expressive and the 2 admin panels the kit was extracted from.
 
 1. **Search first:** ⌘K (Ctrl K) opens one box that jumps to any page, runs the common actions, switches the theme, and finds records by id or name. The sidebar's search pill opens the same menu.
 2. **Pill navigation** with counts that need someone: "Workspaces 4" in warn when 4 are past due. A count that needs nobody isn't shown.

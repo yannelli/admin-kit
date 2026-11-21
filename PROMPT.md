@@ -17,13 +17,13 @@ How to use it:
 Build the **{{ADMIN_NAME}}** for {{PRODUCT}} as a React single-page app in `{{APP_DIR}}`. {{PRODUCT_CONTEXT: two or three sentences on what the product is and what the people using this admin do there, in concrete terms.}}
 
 ## Design: use admin-kit and match it exactly
-The owner wants this to look and feel like their other admin panels: Vercel's 2026 type style (Geist) with a Google / Material 3 Expressive user experience. That system is packaged as admin-kit at `{{KIT_PATH}}` (MIT, the owner's own code; copying from it is expected). Study these first:
+The owner wants this to look and feel like their other admin panels. That design system is packaged as admin-kit at `{{KIT_PATH}}` (MIT, the owner's own code; copying from it is expected). Study these first:
 - `{{KIT_PATH}}/DESIGN.md`: tokens, sizes, motion, the UX rules, the copy rules and the banned patterns
 - `{{KIT_PATH}}/PATTERNS.md`: a recipe with code for every kind of page below
 - `{{KIT_PATH}}/examples/demo/src`: a complete admin built with the kit. Copy its structure: `api/` (types, client, query keys, hooks), `mock/`, `lib/words.ts`, `routes/`
 - `{{KIT_PATH}}/packages/admin-kit/src/index.ts`: everything the kit exports
 
-Use the kit's components; don't rebuild them. {{KIT_INSTALL: either "Add it as a git dependency: `bun add 'git+ssh://git@github.com/yannelli/admin-kit.git#admin-kit-pkg'`, and import from 'admin-kit'." or "Copy `{{KIT_PATH}}/packages/admin-kit/src` to `src/admin-kit` and import from '@/admin-kit'."}} Use the same stack: Vite, React 19, TypeScript, Tailwind v4 with `@tailwindcss/vite`, `@base-ui/react`, `lucide-react`, `wouter`, `@tanstack/react-query`, `sonner`. Default to the "ink" accent (Vercel monochrome). Support light, dark and system themes with the kit's prefs and the inline script in `index.html`.
+Use the kit's components; don't rebuild them. {{KIT_INSTALL: either "Add it as a git dependency: `bun add 'git+ssh://git@github.com/yannelli/admin-kit.git#admin-kit-pkg'`, and import from 'admin-kit'." or "Copy `{{KIT_PATH}}/packages/admin-kit/src` to `src/admin-kit` and import from '@/admin-kit'."}} Use the same stack: Vite, React 19, TypeScript, Tailwind v4 with `@tailwindcss/vite`, `@base-ui/react`, `lucide-react`, `wouter`, `@tanstack/react-query`, `sonner`. Default to the monochrome "ink" accent. Support light, dark and system themes with the kit's prefs and the inline script in `index.html`.
 
 **No AI-slop design, copy or UX.** No gradients, no emoji, no exclamation marks, no marketing phrasing ("Supercharge", "Seamlessly"), no decorative icon grids, no lorem-style filler. Use plain, specific, sentence-case labels and helper text the way the kit's demo does ("Required. Emailed to the owner, so write it for them."). Numbers are tabular, and ids and slugs are mono.
 
@@ -67,7 +67,7 @@ Shell: the kit's `AdminShell` with a wordmark (plain text "{{PRODUCT}}" plus a m
 
 **"Use the kit's components; don't rebuild them"** stops the most common drift: an agent that writes its own Card, Badge or Modal because it didn't look for one. Naming the install method up front avoids a detour.
 
-**The stack line** pins the libraries so the agent doesn't swap in react-router, Radix or a chart library. Each swap brings a slightly different look or behavior.
+**The stack line** pins the libraries so the agent doesn't swap in react-router, Radix or a chart library. Each swap changes the look or behavior.
 
 **"No AI-slop design, copy or UX"** is the owner's top requirement. It lists concrete tells (gradients, emoji, exclamation marks, two example marketing words, icon grids, filler) and gives one example of the wanted register. Agents follow a list of concrete bans far more reliably than a request to "make it look professional". DESIGN.md has the longer list.
 
@@ -81,7 +81,7 @@ Shell: the kit's `AdminShell` with a wordmark (plain text "{{PRODUCT}}" plus a m
 
 **Build setup** keeps bun as the package manager (the owner insists), sets the base path and output folder so the build drops into the server's static files, and asks for a mock mode. Mock mode lets the agent see and screenshot every page before the server exists. The fixture examples keep lorem ipsum and "Test User 1" out of the screenshots.
 
-**"Write only inside"** protects the rest of the repository, which is often being changed by someone else at the same time.
+**"Write only inside"** keeps the agent out of the rest of the repository.
 
 **Done means** makes the agent prove the work: a clean typecheck, a production build, and screenshots at both widths and both themes compared against a known-good reference. Without the screenshot step, layout problems on phones and in dark mode go unnoticed. The report list tells you where to look when you review.
 

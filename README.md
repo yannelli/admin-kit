@@ -8,7 +8,7 @@ It has 3 parts:
 - `examples/demo`: Sundial Admin, a runnable super-admin for a made-up booking product for studios and clinics. It uses every pattern on realistic mock data.
 - Docs: [DESIGN.md](DESIGN.md) for the visual system and the copy rules, [PATTERNS.md](PATTERNS.md) for page recipes with code, [PROMPT.md](PROMPT.md) for a brief you can paste into a coding agent, and [skill/SKILL.md](skill/SKILL.md), a Claude Code skill that points an agent at all of this.
 
-The look is Vercel's 2026 Geist type style: Geist and Geist Mono, monochrome "ink" by default, hairline cards, tight headings. The behavior follows Google's Material 3 Expressive: pill navigation, a search-first command menu, edits in dialogs, toasts for results, spring motion, and plain sentence-case copy.
+It uses Geist and Geist Mono, a monochrome "ink" accent by default, hairline cards and tight headings. Navigation is pill-shaped, a ⌘K menu searches everything, edits happen in dialogs, results show as toasts, motion runs on a spring, and copy is plain sentence case.
 
 ![Overview, desktop, light](docs/screenshots/overview--desktop--light.png)
 

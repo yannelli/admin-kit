@@ -1,12 +1,12 @@
 /*
  * Design tokens. Plain CSS variables, no Tailwind needed, so a server-rendered page can share them.
  *
- * Neutrals are pure gray (chroma 0) in oklch. Status colors come in 3 steps, Material-style:
+ * Neutrals are pure gray (chroma 0) in oklch. Status colors come in 3 steps:
  *   --ok            the strong color, for dots, bars and icons
  *   --ok-container  a pale fill for chips, notes and tiles
  *   --on-ok-container  the text color that reads on that fill
  * The brand color is built from --brand-l/c/h so an accent switch only changes hue and chroma.
- * The default accent is "ink": black on light, white on dark, the Vercel look.
+ * The default accent is "ink": black on light, white on dark.
  */
 :root {
   color-scheme: light;
@@ -94,7 +94,7 @@ html[data-accent="violet"] { --brand-h: 293; --brand-c: 0.2; }
 html[data-accent="rose"] { --brand-h: 12; --brand-c: 0.19; }
 html[data-accent="teal"] { --brand-h: 200; --brand-c: 0.12; }
 
-/* Ink: the Vercel-style monochrome default, black on light and white on dark. */
+/* Ink: the monochrome default, black on light and white on dark. */
 html[data-accent="ink"] {
   --brand: var(--foreground);
   --brand-foreground: var(--background);

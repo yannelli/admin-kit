@@ -1,6 +1,6 @@
 ---
 name: admin-kit
-description: Build or change an admin panel, back office, dashboard or super-admin portal in a React project the way the owner wants it, using admin-kit (Geist type, Material 3 Expressive UX, no AI-slop design or copy). Use it whenever a task adds or edits admin pages, settings screens, an app shell with a sidebar and ⌘K menu, or the data layer behind them.
+description: Build or change an admin panel, back office, dashboard or super-admin portal in a React project the way the owner wants it, using admin-kit, with no AI-slop design or copy. Use it whenever a task adds or edits admin pages, settings screens, an app shell with a sidebar and ⌘K menu, or the data layer behind them.
 ---
 
 # admin-kit
