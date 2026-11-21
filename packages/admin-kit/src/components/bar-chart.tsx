@@ -18,7 +18,7 @@ export interface BarDatum {
 export interface BarSeries {
   key: string
   label: string
-  /** SVG fill class, such as "fill-primary". Defaults to shades of the brand colour. */
+  /** SVG fill class, such as "fill-primary". Defaults to shades of the brand color. */
   fill?: string
   /** Legend swatch class matching the fill, such as "bg-primary". */
   swatch?: string
@@ -69,7 +69,7 @@ export function BarChart({
   format?: (n: number) => string
   summary: string
   height?: number
-  /** Label every nth bar, counting back from the last. Defaults to every bar up to 16, else every fifth. */
+  /** Label every nth bar, counting back from the last. Defaults to every bar up to 16, else every 5th. */
   labelEvery?: number
   legend?: boolean
   /** A sentence after the legend, such as "Days are UTC. Today is shown lighter because it isn’t over." */

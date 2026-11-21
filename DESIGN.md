@@ -1,8 +1,8 @@
 # Design
 
-This is the visual system and the UX rules the kit encodes. The values come from `packages/admin-kit/src/styles/tokens.css`, `styles/admin-kit.css` and the component classes. When this file and the code disagree, the code wins; fix this file.
+The visual system and UX rules behind the kit. Values come from `packages/admin-kit/src/styles/tokens.css`, `styles/admin-kit.css` and the component classes. When this file and the code disagree, the code wins; fix this file.
 
-The look is Vercel's 2026 Geist type style and the behaviour is Google's Material 3 Expressive. The owner's first rule overrides both: nothing on the page may look, read or behave as if it were generated. The last section of this file lists what that means in practice.
+The look is Vercel's 2026 Geist type style and the behavior is Google's Material 3 Expressive. The owner's first rule overrides both: nothing on the page may look, read or behave as if it were generated. The last section lists what that rules out.
 
 ## Type
 
@@ -29,9 +29,9 @@ Rules:
 
 Text size is a preference: `html[data-text="large"]` sets 112.5%, `"larger"` 125%. Everything is in rem, so the whole UI scales.
 
-## Colour
+## Color
 
-All colours are oklch. Neutrals have zero chroma, so they are true greys.
+All colors are oklch. Neutrals have 0 chroma, so they are true grays.
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ All colours are oklch. Neutrals have zero chroma, so they are true greys.
 | `--input` | `oklch(0.79 0 0)` | white at 26% | Field borders, hovered card borders |
 | `--sidebar` | `oklch(0.982 0 0)` | `oklch(0.09 0 0)` | Sidebar |
 
-Status colours come in three steps, Material style: the strong colour for dots and bars, a pale container for chips and panels, and the text colour that reads on that container.
+Status colors come in 3 steps, Material style: the strong color for dots and bars, a pale container for chips and panels, and the text color that reads on that container.
 
 | Tone | Strong (light) | Container (light) | On container (light) | Means |
 | --- | --- | --- | --- | --- |
@@ -57,13 +57,13 @@ Status colours come in three steps, Material style: the strong colour for dots a
 | `info` | `oklch(0.56 0.17 255)` | `oklch(0.955 0.025 255)` | `oklch(0.42 0.14 258)` | In progress (pulses), or a neutral fact |
 | `neutral` | muted-foreground at 60% | `--muted` | `--muted-foreground` | Inactive, cancelled |
 
-Dark mode raises the strong colours to lightness 0.71 to 0.83 and drops the containers to 0.27 to 0.29.
+Dark mode raises the strong colors to lightness 0.71 to 0.83 and drops the containers to 0.27 to 0.29.
 
-The default brand accent is **ink**: the brand colour is the foreground (black on light, white on dark), the brand container is `--accent` grey, and only the focus ring is coloured (`oklch(0.56 0.17 255)` light, `oklch(0.74 0.14 255)` dark). Five more accents (blue 259, teal 200, green 152, violet 293, rose 12) only change `--brand-h` and `--brand-c`; people pick them in the Customize panel. Primary buttons, the active nav pill, checked option cards and chart bars all follow the brand.
+The default brand accent is **ink**: the brand color is the foreground (black on light, white on dark), the brand container is `--accent` gray, and only the focus ring has color (`oklch(0.56 0.17 255)` light, `oklch(0.74 0.14 255)` dark). 5 more accents (blue 259, teal 200, green 152, violet 293, rose 12) only change `--brand-h` and `--brand-c`; people pick them in the Customize panel. Primary buttons, the active nav pill, checked option cards and chart bars all follow the brand.
 
-**Never:** gradients, coloured shadows, tinted glass panels, a second accent colour, colour as the only signal (every status chip has words).
+**Never:** gradients, colored shadows, tinted glass panels, a second accent color, color as the only signal (every status chip has words).
 
-## Shape and space
+## Shape and Space
 
 `--radius` is 0.75rem (12px). The scale multiplies it:
 
@@ -103,16 +103,16 @@ Elevation is almost flat: cards are a 1px border on `--card`. Shadows appear onl
 - Info chips pulse a dot while something is in progress.
 - `prefers-reduced-motion` turns all of it off.
 
-## Focus and accessibility
+## Focus and Accessibility
 
 - Focus is always visible: a 2.5px outline in `--ring`, 2px offset, unlayered so no component can remove it. Only the command menu's input opts out (`data-focus-ring="none"`), because the dialog already shows focus.
 - A "Skip to content" link is the first focusable element.
 - Touch targets are at least 44px. Icon-only buttons have an `aria-label`.
-- Status is always in words as well as colour. Charts have a text summary (`role="img"` plus `aria-label`) and a hover title per bar.
+- Status is always in words as well as color. Charts have a text summary (`role="img"` plus `aria-label`) and a hover title per bar.
 - Times show relative ("5 minutes ago") with the exact date in `title` and a `<time dateTime>`.
 - The command menu is a combobox with `aria-activedescendant`; arrow keys, Home, End and Enter work.
 
-## Layout of a page
+## Layout of a Page
 
 ```
 PageHeader        back link? / title / one-line description / actions on the right
@@ -124,12 +124,12 @@ StickySaveBar     only on settings pages, last thing on the page
 
 The sidebar has the wordmark, a pill-shaped search box with the ⌘K hint, the nav groups (main pages, then a "Settings" group, then links that leave the app), and the account button at the bottom. On phones the sidebar becomes a sheet behind a menu button, and search is an icon in the top bar.
 
-## UX rules
+## UX Rules
 
-These come from Material 3 Expressive and from what made the two source panels work.
+These come from Material 3 Expressive and the 2 admin panels the kit was extracted from.
 
 1. **Search first:** ⌘K (Ctrl K) opens one box that jumps to any page, runs the common actions, switches the theme, and finds records by id or name. The sidebar's search pill opens the same menu.
-2. **Pill navigation** with counts that need someone: "Workspaces 4" in warn when four are past due. A count that needs nobody isn't shown.
+2. **Pill navigation** with counts that need someone: "Workspaces 4" in warn when 4 are past due. A count that needs nobody isn't shown.
 3. **Edits happen in dialogs** or on settings pages, never inline in a table cell. The one exception is a role select in a row, because it is a single choice that toasts when it changes.
 4. **Every dialog says what will happen and names its button after it.** "Revoke key", "Suspend and send reason", "Refund payment". Cancel is always there.
 5. **A reason is required** whenever an action affects someone else (suspend, reject, refund, deactivate). The help text says who reads it: "Required. Emailed to the owner, so write it for them."
@@ -143,9 +143,9 @@ These come from Material 3 Expressive and from what made the two source panels w
 13. **Calm density:** generous row height (44px controls, 16px row padding), one idea per row, help text under every setting label, and no more than one primary button in view.
 14. **Light, dark and system themes**, applied before first paint from localStorage, plus accent, text size and spacing in the Customize panel.
 
-## Copy rules
+## Copy Rules
 
-The UI talks like a careful colleague: short, specific, plain. Every label below comes from a shipped admin panel or the demo.
+UI text is short, specific and plain. Every label below comes from a shipped admin panel or the demo.
 
 **Say what is true and what to do next.**
 
@@ -204,9 +204,9 @@ The UI talks like a careful colleague: short, specific, plain. Every label below
 - Placeholders are realistic examples ("Card declined for 21 days after the grace period ended"), never instructions or lorem ipsum.
 - Errors come from the server as full sentences (`{ "error": "Give a reason. It is sent to the owner." }`), and the client shows them as they are.
 
-## What reads as generated, and is banned
+## What Reads as Generated (Banned)
 
-**Design:** gradients (backgrounds, text, buttons), glowing or coloured shadows, glassmorphism panels, emoji as icons, decorative icon grids, a coloured icon tile on every card, "sparkles" icons on features that are not AI, stock avatars or generated faces (use initials), big hero headers inside an admin, rainbow charts, random accent colours per section.
+**Design:** gradients (backgrounds, text, buttons), glowing or colored shadows, glassmorphism panels, emoji as icons, decorative icon grids, a colored icon tile on every card, "sparkles" icons on features that are not AI, stock avatars or generated faces (use initials), big hero headers inside an admin, rainbow charts, random accent colors per section.
 
 **Copy:** everything in the copy rules above, plus filler descriptions that restate the title ("Manage your settings"), lorem ipsum, "Welcome back!", and fake precision in fixtures (`99.99%` uptime, `$1,234.56`).
 

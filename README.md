@@ -1,20 +1,20 @@
 # admin-kit
 
-An admin-panel design system, pulled out of two production admin panels so other projects can build the same kind of admin panel without starting from a copy of either one.
+A design system for admin panels, extracted from 2 production apps so new projects can start from it.
 
-It has three parts:
+It has 3 parts:
 
-- **`packages/admin-kit`**: the library. Tokens and CSS, the shadcn base-maia primitives on Base UI, the page building blocks (PageHeader, Section, Row, dialogs, states), the app shell (sidebar with pill nav, ⌘K menu, account menu, mobile bar), and the data layer (http client, query client with toast meta, cursor pagination, a mock adapter, the settings draft).
-- **`examples/demo`**: Sundial Admin, a runnable super-admin for a made-up booking product for studios and clinics. It uses every pattern on realistic mock data.
-- **Docs**: [DESIGN.md](DESIGN.md) for the visual system and the copy rules, [PATTERNS.md](PATTERNS.md) for page recipes with code, [PROMPT.md](PROMPT.md) for a brief you can paste into a coding agent, and [skill/SKILL.md](skill/SKILL.md), a Claude Code skill that points an agent at all of this.
+- `packages/admin-kit`: the library. Tokens and CSS, the shadcn base-maia primitives on Base UI, the page building blocks (PageHeader, Section, Row, dialogs, states), the app shell (sidebar with pill nav, ⌘K menu, account menu, mobile bar), and the data layer (http client, query client with toast meta, cursor pagination, a mock adapter, the settings draft).
+- `examples/demo`: Sundial Admin, a runnable super-admin for a made-up booking product for studios and clinics. It uses every pattern on realistic mock data.
+- Docs: [DESIGN.md](DESIGN.md) for the visual system and the copy rules, [PATTERNS.md](PATTERNS.md) for page recipes with code, [PROMPT.md](PROMPT.md) for a brief you can paste into a coding agent, and [skill/SKILL.md](skill/SKILL.md), a Claude Code skill that points an agent at all of this.
 
-The look is Vercel's 2026 Geist type style: Geist and Geist Mono, monochrome "ink" by default, hairline cards, tight headings. The behaviour follows Google's Material 3 Expressive: pill navigation, a search-first command menu, edits in dialogs, toasts for results, spring motion, and plain sentence-case copy.
+The look is Vercel's 2026 Geist type style: Geist and Geist Mono, monochrome "ink" by default, hairline cards, tight headings. The behavior follows Google's Material 3 Expressive: pill navigation, a search-first command menu, edits in dialogs, toasts for results, spring motion, and plain sentence-case copy.
 
 ![Overview, desktop, light](docs/screenshots/overview--desktop--light.png)
 
 ## Stack
 
-These are the versions the kit is built and tested with.
+The kit is built and tested with these versions.
 
 | Piece | Version | Role |
 | --- | --- | --- |
@@ -34,9 +34,9 @@ These are the versions the kit is built and tested with.
 | `class-variance-authority` | ^0.7.1 | Component variants |
 | `tw-animate-css` | ^1.4.0 | Enter and exit animations |
 
-One change from the source: the kit carries the few custom variants it needs from `shadcn/tailwind.css` in `styles/variants.css`, so an app doesn't need the shadcn CLI package installed at runtime.
+`styles/variants.css` carries the few custom variants the kit needs from `shadcn/tailwind.css`, so apps don't need the shadcn CLI package at runtime.
 
-## Run the demo
+## Run the Demo
 
 ```sh
 bun install
@@ -47,9 +47,9 @@ bun run check    # typecheck the kit and the demo
 
 The demo always runs on fixtures from `examples/demo/src/mock`, so no server is needed. Edits stick until you reload.
 
-## Two ways to use it in a project
+## Using It in a Project
 
-### 1. As a dependency (workspace or git)
+### 1. As a Dependency (Workspace or Git)
 
 The package is source only (TypeScript and CSS, no build step), so Vite compiles it along with the app.
 
@@ -59,7 +59,7 @@ The package is source only (TypeScript and CSS, no build step), so Vite compiles
 { "dependencies": { "admin-kit": "workspace:*" } }
 ```
 
-**From git**, bun installs a repository's root, and the kit lives in a subfolder. So publish a branch that holds only the package and depend on that branch:
+**From git**, bun installs a repository's root, and the kit lives in a subfolder. Publish a branch that holds only the package and depend on that:
 
 ```sh
 # in this repo, after committing
@@ -106,7 +106,7 @@ createRoot(document.getElementById('root')!).render(
 
 Import from the root (`import { PageHeader, Section, Button } from 'admin-kit'`) or by path, shadcn style (`import { Button } from 'admin-kit/ui/button'`). Because the package is source, the app's `tsc` checks it with the app's settings; the kit compiles under `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
 
-### 2. Copied in, shadcn style
+### 2. Copied In, shadcn Style
 
 Copy the source into the app and own it:
 
@@ -127,9 +127,9 @@ import { AdminShell, PageHeader } from '@/admin-kit'
 
 Every import inside `src/` is relative, so the folder works wherever it lands, and you can edit any file. To take only part of it, follow the layers: `components/ui/*` needs only `cn`; the composites in `components/*` use `ui/` and `lib/`; `components/shell/*` uses everything. If you also add primitives with `bunx shadcn add`, use `"style": "base-maia"` in `components.json` and point the `ui` alias at `@/admin-kit/components/ui`.
 
-Both modes were tested from scratch projects in `/tmp`: a git install of the `admin-kit-pkg` branch (dev server and `vite build`) and a copied-in `src/admin-kit` (`tsc` and `vite build`).
+Both were tested in fresh projects: a git install of the `admin-kit-pkg` branch (dev server and `vite build`) and a copied-in `src/admin-kit` (`tsc` and `vite build`).
 
-## Repository layout
+## Repository Layout
 
 ```
 admin-kit/
@@ -141,7 +141,7 @@ admin-kit/
 └── package.json            bun workspace: dev, build, check, pkg:branch
 ```
 
-## What's in the package
+## What's in the Package
 
 ```
 packages/admin-kit/src
@@ -177,9 +177,14 @@ packages/admin-kit/src
 └── lib/                     createHttp, createQueryClient, useCursorList, createMockAdapter, prefs, format
 ```
 
-## Where it came from
+## Where It Came From
 
-The kit was extracted from two production admin panels. The first supplied the primitives, tokens, states, status pills, confirm, copy, toaster, option cards, the shell, the Customize panel (accent, text size, spacing), path-based settings tabs (`usePathTab`), `changed()` for partial saves and the inline `SecretField`. The second built on that and added the number field, search field, choice select, sticky save bar, settings draft, model picker, write-only secrets, the shown-once key dialog, the spend chart and the mock layer. The kit generalizes both: the shell is configured by props, domain words moved into the app, and the product-specific picker, chart and dialogs became `LivePicker`, `BarChart`, `ReasonDialog` and `CreateSecretDialog`.
+Extracted from 2 production admin panels:
+
+- The first: the primitives, tokens, states, status pills, confirm, copy, toaster, option cards, the shell, the Customize panel (accent, text size, spacing), path-based settings tabs (`usePathTab`), `changed()` for partial saves and the inline `SecretField`.
+- The second built on that: the number field, search field, choice select, sticky save bar, settings draft, model picker, write-only secrets, the shown-once key dialog, the spend chart and the mock layer.
+
+In the kit the shell takes props, domain words live in the app, and the product-specific picker, chart and dialogs became `LivePicker`, `BarChart`, `ReasonDialog` and `CreateSecretDialog`.
 
 ## License
 

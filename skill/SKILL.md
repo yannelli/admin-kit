@@ -5,11 +5,11 @@ description: Build or change an admin panel, back office, dashboard or super-adm
 
 # admin-kit
 
-The owner's admin panels share one design system, packaged as admin-kit. Every new admin panel should be built from it and should look and behave the same.
+The owner's admin panels share one design system, packaged as admin-kit. Build every new admin panel from it so they all look and behave the same.
 
 The kit lives at `/home/ubuntu/workspace/admin-kit`. If that path doesn't exist on this machine, ask the owner where the kit is before going further. Call that folder `KIT` below.
 
-## Read before writing code
+## Read Before Writing Code
 
 1. `KIT/DESIGN.md`: tokens, sizes, motion, the UX rules, the copy rules and what is banned.
 2. `KIT/PATTERNS.md`: the recipe for each kind of page (overview, list, detail, people, API keys, settings with one Save, integrations, tabs, command menu, states).
@@ -18,14 +18,14 @@ The kit lives at `/home/ubuntu/workspace/admin-kit`. If that path doesn't exist 
 
 For a whole new admin panel, `KIT/PROMPT.md` is the brief to work from; ask the owner for the API contract and the pages if they haven't given them.
 
-## How to bring it into the project
+## Bringing It Into the Project
 
 - **Bun workspace or git:** `"admin-kit": "workspace:*"`, or `bun add "git+ssh://git@github.com/yannelli/admin-kit.git#admin-kit-pkg"`. Import from `'admin-kit'` or `'admin-kit/ui/<name>'`.
 - **Copied in:** copy `KIT/packages/admin-kit/src` to `src/admin-kit` and import from `'@/admin-kit'`.
 
 Then `@import "tailwindcss"; @import "admin-kit/styles.css";` in the CSS entry, `initPrefs({ storageKey })` and `<AdminProviders>` in `main.tsx`, and the theme script in `index.html` (PATTERNS.md section 1). Use bun for everything, never npm or pnpm.
 
-## Rules that are easy to get wrong
+## Rules That Are Easy to Get Wrong
 
 - Use the kit's pieces (`PageHeader`, `Section`, `Row`, `StatusPill`, `ReasonDialog`, `StickySaveBar`, `ResponsiveTable`, …). Don't write your own card, badge, modal or table wrapper.
 - Sentence case for every label. No exclamation marks, no emoji, no gradients, no marketing words (supercharge, seamless, robust, powerful, leverage, delightful), no "please" or "successfully" in UI text, no lorem ipsum in fixtures.
@@ -39,7 +39,7 @@ Then `@import "tailwindcss"; @import "admin-kit/styles.css";` in the CSS entry, 
 - Every list handles loading, empty, search-empty and error.
 - Keep the app's vocabulary in one `lib/words.ts`.
 
-## Before saying it's done
+## Before Saying It's Done
 
 1. `bunx tsc -b` passes and `bun run build` succeeds.
 2. Run the app with mock data (`VITE_MOCK=1`) and screenshot every page you touched with headless Chrome at 1440 and 390 wide, light and dark for at least one list and one settings page. Compare against the kit's demo (`cd KIT && bun dev`, then open http://localhost:5180/admin/) or the reference shots in `KIT/docs/screenshots`, and fix what looks worse.

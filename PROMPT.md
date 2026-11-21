@@ -1,6 +1,6 @@
-# Prompt template
+# Prompt Template
 
-A brief to paste into a coding agent working in a new project. It is based on the brief that produced a production super-admin portal, with the product specifics turned into placeholders and the reference files swapped for this kit.
+A brief to paste into a coding agent when starting a new admin panel. It's the brief behind a production super-admin portal, with the product details swapped for placeholders and the reference files pointed at this kit.
 
 How to use it:
 
@@ -9,7 +9,7 @@ How to use it:
 3. Delete any line that doesn't apply (no CSRF header, no mock mode) instead of leaving it vague.
 4. If the agent can read this repository, leave the kit paths as they are. If it can't, add the kit to the project first (see the README) and point the paths at the copy.
 
-The section after the template explains why each part is there, so you can tell what is safe to cut.
+[Why Each Part Is There](#why-each-part-is-there) covers what's safe to cut.
 
 ## Template
 
@@ -59,7 +59,7 @@ Shell: the kit's `AdminShell` with a wordmark (plain text "{{PRODUCT}}" plus a m
 - Report which files you created, how routes map to pages, any contract ambiguities you resolved and how, and the paths of the screenshots.
 ````
 
-## Why each part is there
+## Why Each Part Is There
 
 **The opening paragraph** names the product and says what the people using the admin do. Agents pick labels, empty-state wording and fixture data from this paragraph. A vague one ("an admin for our app") produces vague copy ("Manage your items").
 
@@ -67,25 +67,25 @@ Shell: the kit's `AdminShell` with a wordmark (plain text "{{PRODUCT}}" plus a m
 
 **"Use the kit's components; don't rebuild them"** stops the most common drift: an agent that writes its own Card, Badge or Modal because it didn't look for one. Naming the install method up front avoids a detour.
 
-**The stack line** pins the libraries so the agent doesn't swap in react-router, Radix or a chart library. Each swap brings a slightly different look or behaviour.
+**The stack line** pins the libraries so the agent doesn't swap in react-router, Radix or a chart library. Each swap brings a slightly different look or behavior.
 
 **"No AI-slop design, copy or UX"** is the owner's top requirement. It lists concrete tells (gradients, emoji, exclamation marks, two example marketing words, icon grids, filler) and gives one example of the wanted register. Agents follow a list of concrete bans far more reliably than a request to "make it look professional". DESIGN.md has the longer list.
 
-**The contract section** says the types are shared and must not change, how auth works, the CSRF header, the error shape, and the 401 behaviour. These map one-to-one to `createHttp` options (`mutationHeaders`, `loginUrl`, `readError`), so the agent has nothing to invent. "Import it, don't copy it" keeps the admin and the server from drifting apart.
+**The contract section** says the types are shared and must not change, how auth works, the CSRF header, the error shape, and the 401 behavior. These map one-to-one to `createHttp` options (`mutationHeaders`, `loginUrl`, `readError`), so the agent has nothing to invent. "Import it, don't copy it" keeps the admin and the server from drifting apart.
 
 **The endpoint list** gives every method, path, query parameter and type. It also fixes the list contract (`status`, `q`, `cursor`, `limit` returning a `Page`) that `useCursorList` and the mock's `paginate` expect.
 
-**The pages section** is where the result is decided. The original brief named every control: model rows with a live dropdown showing name, slug in mono and price; a radio group with a one-line description per option; "One Save button for the page, disabled until something changes, with a toast on success"; the reject dialog requiring a reason that goes to the person who submitted it; the key shown once with a copy button. Each of those sentences became a component in this kit. Leave a page underspecified and the agent fills it with a generic table.
+**The pages section** matters most. The original brief named every control: model rows with a live dropdown showing name, slug in mono and price; a radio group with a one-line description per option; "One Save button for the page, disabled until something changes, with a toast on success"; the reject dialog requiring a reason that goes to the person who submitted it; the key shown once with a copy button. Each of those sentences became a component in this kit. Leave a page underspecified and the agent fills it with a generic table.
 
 **The shell paragraph** settles the wordmark (plain text beats an invented logo), the nav order, what the command menu searches, and how sign-out works.
 
-**Build setup** keeps bun as the package manager (the owner insists), sets the base path and output folder so the build drops into the server's static files, and asks for a mock mode. Mock mode is what lets the agent see and screenshot every page before the server exists, and the "realistic fixtures" line, with examples, is what keeps lorem ipsum and "Test User 1" out of the screenshots.
+**Build setup** keeps bun as the package manager (the owner insists), sets the base path and output folder so the build drops into the server's static files, and asks for a mock mode. Mock mode lets the agent see and screenshot every page before the server exists. The fixture examples keep lorem ipsum and "Test User 1" out of the screenshots.
 
 **"Write only inside"** protects the rest of the repository, which is often being changed by someone else at the same time.
 
 **Done means** makes the agent prove the work: a clean typecheck, a production build, and screenshots at both widths and both themes compared against a known-good reference. Without the screenshot step, layout problems on phones and in dark mode go unnoticed. The report list tells you where to look when you review.
 
-## Writing the pages section
+## Writing the Pages Section
 
 Aim for this level of detail on each page. This is the Assistant settings page from the demo:
 

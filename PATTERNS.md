@@ -2,23 +2,23 @@
 
 Recipes for each kind of admin page, with the code that produces them. Every recipe is running in `examples/demo`; the file to read is named under each heading. Imports come from `'admin-kit'` (or `'@/admin-kit'` if you copied it in).
 
-1. [App setup](#1-app-setup)
-2. [The API layer](#2-the-api-layer)
-3. [Mock mode](#3-mock-mode)
+1. [App Setup](#1-app-setup)
+2. [The API Layer](#2-the-api-layer)
+3. [Mock Mode](#3-mock-mode)
 4. [Overview](#4-overview)
-5. [List page](#5-list-page)
-6. [Detail page](#6-detail-page)
-7. [People and roles](#7-people-and-roles)
-8. [API keys: secret shown once](#8-api-keys-secret-shown-once)
-9. [Settings page with one Save button](#9-settings-page-with-one-save-button)
-10. [A section with its own Save, next to an action](#10-a-section-with-its-own-save-next-to-an-action)
-11. [Integrations: write-only secrets](#11-integrations-write-only-secrets)
-12. [Tabbed settings](#12-tabbed-settings)
-13. [Command menu](#13-command-menu)
-14. [Loading, empty and error](#14-loading-empty-and-error)
+5. [List Page](#5-list-page)
+6. [Detail Page](#6-detail-page)
+7. [People and Roles](#7-people-and-roles)
+8. [API Keys: Secret Shown Once](#8-api-keys-secret-shown-once)
+9. [Settings Page With One Save Button](#9-settings-page-with-one-save-button)
+10. [A Section With Its Own Save, Next to an Action](#10-a-section-with-its-own-save-next-to-an-action)
+11. [Integrations: Write-Only Secrets](#11-integrations-write-only-secrets)
+12. [Tabbed Settings](#12-tabbed-settings)
+13. [Command Menu](#13-command-menu)
+14. [Loading, Empty and Error](#14-loading-empty-and-error)
 15. [Words](#15-words)
 
-## 1. App setup
+## 1. App Setup
 
 Files: `examples/demo/{index.html,vite.config.ts,src/main.tsx,src/app.tsx,src/nav.ts,src/index.css}`
 
@@ -144,7 +144,7 @@ export function buildNav(counts?: { past_due: number }): NavGroup[] {
 }
 ```
 
-## 2. The API layer
+## 2. The API Layer
 
 Files: `src/api/{types.ts,client.ts,query-keys.ts,hooks.ts}`
 
@@ -195,7 +195,7 @@ export function useRevokeKey() {
 
 `meta: { quiet: true }` turns the automatic error toast off when the page reports the result itself (see "Check connection" in section 11).
 
-## 3. Mock mode
+## 3. Mock Mode
 
 File: `src/mock/{data.ts,routes.ts}`
 
@@ -222,7 +222,7 @@ export const adapter = createMockAdapter({
 
 File: `src/routes/overview.tsx`
 
-Four tiles, then the money (a figure and a 14-day chart), then a capped meter, then recent records.
+4 tiles, then the money (a figure and a 14-day chart), then a capped meter, then recent records.
 
 ```tsx
 <StatGrid>
@@ -248,9 +248,9 @@ Four tiles, then the money (a figure and a 14-day chart), then a capped meter, t
 <Meter value={today_usd} max={cap_usd} label={`${pct}% of today’s cap used`} />
 ```
 
-Give a tile a tone only when it needs a person. Put the main action in the PageHeader only when there is something to act on ("Review past due" appears when the count is above zero).
+Give a tile a tone only when it needs a person. Put the main action in the PageHeader only when there is something to act on ("Review past due" appears when the count is above 0).
 
-## 5. List page
+## 5. List Page
 
 File: `src/routes/workspaces/list.tsx`
 
@@ -294,7 +294,7 @@ export default function Workspaces() {
 
 Columns: the first cell is the record (name as a link, then `<Mono>{id}</Mono>` and a short description in muted text); numbers get `align: 'right'` and `tabular`; times use `<TimeAgo>`; action columns use `srHeader`. Each empty tab says what would show up there.
 
-## 6. Detail page
+## 6. Detail Page
 
 File: `src/routes/workspaces/detail.tsx`
 
@@ -342,7 +342,7 @@ Both stay open while the request runs and on failure, and close on success. Belo
 
 A 404 gets its own empty state with the id in mono and a way back; other errors get `ErrorState`.
 
-## 7. People and roles
+## 7. People and Roles
 
 File: `src/routes/people.tsx`
 
@@ -362,7 +362,7 @@ const ROLES = [
 
 Deactivating someone is a `ReasonDialog` ("Kept on the account so other admins know why."); reactivating is a `Confirm`. People show as `PersonLine` (initials, name, email), never an invented avatar.
 
-## 8. API keys: secret shown once
+## 8. API Keys: Secret Shown Once
 
 File: `src/routes/keys.tsx`
 
@@ -381,7 +381,7 @@ File: `src/routes/keys.tsx`
 
 After `onCreate` resolves, the same dialog shows the secret in a `CopyField`, a warn note ("If you lose it, revoke it and create a new one.") and one button, "I’ve copied it". Closing it drops the secret from memory. The list shows only the prefix in mono (`sd_live_7f3a…`), who made it, and "Used 6 minutes ago" or "Never used". Revoked keys stay listed, struck through, below the active ones. `?new=1` opens the dialog, so the command menu can link straight to it.
 
-## 9. Settings page with one Save button
+## 9. Settings Page With One Save Button
 
 Files: `src/routes/settings/{billing.tsx,assistant.tsx}`
 
@@ -437,7 +437,7 @@ How it behaves:
 - Live lists (models, regions, plans) use `LivePicker`: name, id in mono, a figure on the right, search by name or id. A saved id the list no longer has stays selected with a warning. Repeatable rows (fallback models) are an `<ol>` of pickers with a remove button each and an "Add fallback" button under them.
 - For partial updates (PATCH), send `changes()` from `useDraft`, which holds only the fields that differ.
 
-## 10. A section with its own Save, next to an action
+## 10. A Section With Its Own Save, Next to an Action
 
 File: `src/routes/settings/email.tsx`
 
@@ -454,7 +454,7 @@ When a page mixes a form with an unrelated action (sender settings and "Send a t
 </Section>
 ```
 
-## 11. Integrations: write-only secrets
+## 11. Integrations: Write-Only Secrets
 
 File: `src/routes/integrations.tsx`
 
@@ -477,7 +477,7 @@ File: `src/routes/integrations.tsx`
 
 The server never returns a secret, only `last4`. The dialog's field is `type="password"`, mono, with "Stored encrypted. Only the last four characters are ever shown again." A wrong-looking key comes back as a 400 with a sentence ("That doesn’t look like an OpenRouter key. They start with sk-or-."), the toast shows it, and the dialog stays open. `noun="webhook URL"` changes the buttons for things that aren't keys. Inside a larger settings form, use `SecretField` with `useSecret()` instead: empty means unchanged, typing replaces, Remove clears.
 
-## 12. Tabbed settings
+## 12. Tabbed Settings
 
 For an area with several small groups of settings. The tab lives in the path, so it can be linked to.
 
@@ -507,7 +507,7 @@ function Settings() {
 
 With tabs, give each Section its own `SaveBar` (section 10), since switching tabs unmounts the others. Separate pages in a "Settings" nav group, as in the demo, suit areas where each page has enough for a sticky Save.
 
-## 13. Command menu
+## 13. Command Menu
 
 The menu lists every nav item under "Go to", your `actions` under "Do something", the theme options under "Appearance", and results from `sources`.
 
@@ -536,7 +536,7 @@ commands={{
 
 Add `keywords` to nav items and actions so people find them by the words they think in ("tokens" finds API keys). If ids have a printed form (`BK-20418`), strip it in `search` before calling the API. `useAdminShell().openCommand()` opens the menu from anywhere.
 
-## 14. Loading, empty and error
+## 14. Loading, Empty and Error
 
 File: `src/routes/states.tsx` (the demo's States page shows all of them)
 

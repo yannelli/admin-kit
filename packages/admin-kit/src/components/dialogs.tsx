@@ -30,7 +30,7 @@ export function ReasonDialog({
   title: ReactNode
   description?: ReactNode
   label?: string
-  /** A realistic example, such as "Card declined three times since Nov 2". */
+  /** A realistic example, such as "Card declined 3 times since Nov 2". */
   placeholder?: string
   /** Who sees it: "Required. Sent to the workspace owner." */
   help?: ReactNode
@@ -97,7 +97,7 @@ export function ReasonDialog({
 
 /**
  * Create something whose secret is shown exactly once: API keys, webhook signing secrets.
- * Step one asks for a name; step two shows the secret with a copy button and says it won't be shown again.
+ * Step 1 asks for a name; step 2 shows the secret with a copy button and says it won't be shown again.
  * Put extra form fields in `children`; read their values in `onCreate`.
  */
 export function CreateSecretDialog({

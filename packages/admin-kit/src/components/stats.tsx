@@ -13,7 +13,7 @@ const TILE: Record<Exclude<Tone, 'neutral'>, { box: string; label: string; detai
 
 /**
  * One number on the overview: a label, the value in large tabular type, and a line of context.
- * Give it a tone only when it needs someone, such as warn for "Needs review" above zero. With
+ * Give it a tone only when it needs someone, such as warn for "Needs review" above 0. With
  * `href` the whole tile links to the filtered list.
  */
 export function StatTile({ label, value, detail, href, tone }: { label: ReactNode; value: number | string; detail?: ReactNode; href?: string; tone?: Tone }) {
@@ -35,7 +35,7 @@ export function StatTile({ label, value, detail, href, tone }: { label: ReactNod
   )
 }
 
-/** Two tiles a row on phones, four on desktop. */
+/** 2 tiles a row on phones, 4 on desktop. */
 export function StatGrid({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('grid grid-cols-2 gap-3 lg:grid-cols-4', className)}>{children}</div>
 }

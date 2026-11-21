@@ -12,7 +12,7 @@ import { Spinner } from './ui/spinner'
 
 /**
  * What the server says about a write-only secret. The secret itself never comes back:
- * only whether it is set, its last four characters, and who changed it when.
+ * only whether it is set, its last 4 characters, and who changed it when.
  */
 export interface SecretStatus {
   configured: boolean

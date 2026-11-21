@@ -34,7 +34,7 @@ const CANCEL_REASONS = ['Closing the studio at the end of the season.', 'Moving 
 /** Months billed so far: the first invoice is issued when the 14-day trial ends. */
 const monthsBilled = (s: WorkspaceSeed) => Math.max(0, Math.floor((Math.min(NOW, s.status === 'suspended' || s.status === 'cancelled' ? s.updatedAt : NOW) - s.createdAt - 14 * DAY) / (30 * DAY)) + 1)
 
-/** The last six invoices, newest first. Suspended and cancelled workspaces stop being billed. */
+/** The last 6 invoices, newest first. Suspended and cancelled workspaces stop being billed. */
 function invoicesFor(s: WorkspaceSeed, mrr: number): Invoice[] {
   if (s.status === 'trialing') return []
   const stop = s.status === 'suspended' || s.status === 'cancelled' ? s.updatedAt : NOW
