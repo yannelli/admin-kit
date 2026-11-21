@@ -1,0 +1,21 @@
+{
+  "name": "admin-kit-workspace",
+  "private": true,
+  "type": "module",
+  "description": "An admin-panel design system as a reusable kit, with a runnable demo.",
+  "packageManager": "bun@1.4.3",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd examples/demo dev",
+    "build": "bun run --cwd examples/demo build",
+    "check": "tsc -b packages/admin-kit examples/demo",
+    "pkg:branch": "git branch -f admin-kit-pkg $(git subtree split --prefix=packages/admin-kit)"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}

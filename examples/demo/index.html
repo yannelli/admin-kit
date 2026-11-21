@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-accent="ink" data-text="default" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/admin/favicon.svg" type="image/svg+xml" />
+    <title>Sundial Admin</title>
+    <script>
+      // Apply the saved look before first paint so the page never flashes the wrong theme.
+      // Keep the storage key in step with initPrefs() in src/main.tsx.
+      try {
+        var p = JSON.parse(localStorage.getItem('sundial-admin-prefs') || '{}')
+        var d = document.documentElement
+        var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) d.classList.add('dark')
+        d.dataset.accent = p.accent || 'ink'
+        d.dataset.text = p.textSize || 'default'
+        d.dataset.density = p.density || 'comfortable'
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#ffffff')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Sundial Admin needs JavaScript turned on.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "admin-kit/styles.css";
+
+/* Let Tailwind see the app's own class names too. Tailwind finds them on its own when the CSS
+   sits in the app, but listing src keeps it explicit. */
+@source "./";
